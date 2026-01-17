@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<title>RK-Mart</title>
+
+
+<style>
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:rgba(5, 141, 141, 0.85);
+}
+
+/* HEADER */
+.header{
+  display:flex;
+  align-items:center;
+  padding:12px;
+  background:rgba(5, 141, 141, 0.85);
+  color:rgb(14, 14, 14);
+}
+
+
+@media (max-width: 768px) {
+
+  .header {
+    flex-wrap: wrap;
+  }
+
+  .search input {
+    width: 100%;
+    margin-top: 8px;
+  }
+
+  .cart, .orders-btn {
+    margin-top: 8px;
+  }
+}
+
+
+.logo{
+  font-size:22px;
+  font-weight:bold;
+  margin-right:30px;
+}
+
+.search{
+  flex:1;
+}
+
+
+
+.search input{
+  width:90%;
+  padding:8px;
+  border:none;
+}
+
+
+.cart, .orders-btn{
+  cursor:pointer;
+  font-weight:bold;
+  margin-left:15px;
+}
+
+/* CATEGORIES */
+.categories{
+  display:flex;
+  justify-content:space-around;
+  background:rgb(68, 253, 228);
+  padding:4px;
+}
+
+.category{
+  cursor:pointer;
+  font-weight:bold;
+}
+
+@media (max-width: 768px) {
+  .categories {
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  .category {
+    display: inline-block;
+  }
+}
+
+
+/* PRODUCTS */
+
+.product {
+  background:rgb(27, 238, 253);
+  width:200px;
+  margin:10px;
+  padding:15px;
+  text-align:center;
+  box-shadow:0 0 5px #ccc;
+  transition: all 0.3s ease; /* Smooth transition for glow */
+}
+
+.product:hover {
+  box-shadow: 0 0 40px #00e1ff; /* Glow color */
+  transform: translateY(-5px); /* Slight lift effect (optional) */
+}
+
+.products{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  padding:20px;
+}
+
+.product{
+  background:rgb(7, 255, 222);
+  width:200px;
+  margin:10px;
+  padding:15px;
+  text-align:center;
+  box-shadow:0 0 5px #ccc;
+}
+
+.product img{
+  width:150px;
+  height:150px;
+  cursor:pointer;
+}
+
+.product h4{
+  cursor:pointer;
+}
+
+.product button{
+  width:100%;
+  padding:8px;
+  background:#ff9f00;
+  border:none;
+  font-weight:bold;
+  cursor:pointer;
+}
+.product button {
+  width: 100%;
+  padding: 8px;
+  background: linear-gradient(135deg, #ff9800, #ff5722); /* original button color */
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease; /* smooth hover effect */
+  border-radius: 25px;
+}
+
+.product button:hover {
+  background: #4afff6; /* light blue hover color */
+  color: rgb(35, 57, 255); /* optional: make text white on hover */
+  box-shadow: 0 0 10px #2fc7fa; /* optional: glow effect */
+}
+
+
+
+
+
+/* CART MODAL */
+#cartModal, #ordersModal{
+  display:none;
+  position:fixed;
+  top:60px;
+  right:20px;
+  width:300px;
+  background:white;
+  padding:15px;
+  box-shadow:0 0 10px black;
+  max-height:400px;
+  overflow-y:auto;
+}
+
+.cart-item{
+  display:flex;
+  justify-content:space-between;
+  margin-bottom:8px;
+}
+
+/* MODAL BACKGROUND */
+#cartModal, #ordersModal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 360px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+    padding: 20px;
+    z-index: 1000;
+    display: none;
+    animation: popup 0.3s ease-in-out;
+}
+
+/* Modal animation */
+@keyframes popup {
+    from {
+        transform: translate(-50%, -60%) scale(0.9);
+        opacity: 0;
+    }
+    to {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+    }
+}
+
+/* Headings */
+#cartModal h3, #ordersModal h3 {
+    margin: 0 0 15px;
+    text-align: center;
+    color: #009688;
+}
+
+/* Cart items */
+#cartItems {
+    max-height: 180px;
+    overflow-y: auto;
+    margin-bottom: 10px;
+}
+
+/* Total */
+#cartModal strong {
+    display: block;
+    text-align: right;
+    font-size: 18px;
+    color: #333;
+}
+
+/* Payment options */
+#cartModal h4 {
+    margin-top: 15px;
+    color: #555;
+}
+
+#cartModal label {
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* Buttons */
+#cartModal button {
+    border-radius: 6px;
+}
+
+#ordersModal button {
+    border-radius: 6px;
+}
+
+/* Scrollbar (optional) */
+#cartItems::-webkit-scrollbar {
+    width: 6px;
+}
+#cartItems::-webkit-scrollbar-thumb {
+    background: #009688;
+    border-radius: 5px;
+}
+
+
+/* FOOTER */
+footer{
+  margin-top:40px;
+  text-align:center;
+  padding:20px;
+  background:rgb(0, 95, 107);
+  color:#ccc;
+}
+
+.header .cart,
+.header .orders-btn {
+  padding: 5px 10px;
+  border: 2px solid transparent; /* Start with transparent border */
+  border-radius: 5px; /* Rounded corners */
+  transition: all 0.3s ease; /* Smooth animation */
+}
+
+.header .cart:hover,
+.header .orders-btn:hover {
+  border: 2px solid rgb(97, 223, 255); /* White border on hover */
+  background: rgba(255, 255, 255, 0.1); /* Optional slight background glow */
+}
+
+.categories .category {
+  padding: 8px 15px;
+  border: 2px solid transparent; /* Start with transparent border */
+  border-radius: 5px;
+  transition: all 0.3s ease;
+}
+
+.categories .category:hover {
+  border: 2px solid white; /* White border on hover */
+  background: rgba(255, 255, 255, 0.1); /* Optional slight background */
+}
+
+.header .logo {
+  font-size: 22px;
+  font-weight: bold;
+  padding: 5px 10px;
+  border: 2px solid transparent; /* start with transparent border */
+  border-radius: 5px; /* rounded corners */
+  cursor: pointer;
+  transition: all 0.3s ease; /* smooth hover animation */
+}
+
+.header .logo:hover {
+  border: 2px solid rgb(97, 223, 255); /* white border on hover */
+  background: rgba(255, 255, 255, 0.1); /* optional slight background */
+}
+
+/**hero section **/
+.hero-section {
+    background-image: url("hero.image.jpg");
+    width: 100%;
+    max-width: 100%;
+    height: 300px;
+    background-size: cover;
+    background-position: center;
+}
+
+@media (max-width: 480px) {
+  .product {
+    width: 90%;
+  }
+}
+
+@media (max-width: 768px) {
+
+  .products {
+    padding: 10px;
+  }
+
+  .product {
+    width: 45%;
+    margin: 8px;
+  }
+
+  .product img {
+    width: 100%;
+    height: auto;
+  }
+}
+
+#cartModal, #ordersModal {
+    width: 90%;
+    max-width: 360px;
+}
+
+* {
+  scroll-behavior: smooth;
+}
+
+.product {
+  animation: fadeIn 0.6s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="logo">Rk〆ᴍᴀʀᴛ</div>
+  <div class="search">
+    <input type="text" id="searchInput" placeholder="Search products...">
+  </div>
+          <div class="search-icon">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </div>
+
+  <div class="cart" onclick="toggleCart()">
+    Cart (<span id="cartCount">0</span>)
+  </div>
+  <div class="orders-btn" onclick="toggleOrders()">Orders</div>
+</div>
+
+<!-- CATEGORIES -->
+<div class="categories">
+  <div class="category" onclick="filterCategory('all')">All</div>
+  <div class="category" onclick="filterCategory('mobiles')">Mobiles</div>
+  <div class="category" onclick="filterCategory('fashion')">Fashion</div>
+  <div class="category" onclick="filterCategory('games')">Games</div>
+</div>
+
+<div class="hero-section"></div>
+
+
+<!-- PRODUCTS -->
+<div class="products" id="productsContainer">
+
+<!-- MOBILES -->
+<div class="product mobiles">
+  <img onclick="window.open('https://www.samsung.com/global/galaxy/galaxy-s24/', '_blank')" src="https://rukminim2.flixcart.com/image/312/312/xif0q/mobile/i/b/d/-original-imahfz2tuqdczpfg.jpeg?q=70">
+  <h4 onclick="window.open('https://www.samsung.com/global/galaxy/galaxy-s24/', '_blank')">Samsung S24</h4>
+  <p>₹70,999</p>
+  <button onclick="addToCart('Samsung S24',70999)">Add to Cart</button>
+</div>
+
+<div class="product mobiles">
+  <img onclick="window.open('https://www.apple.com/iphone-15/', '_blank')" src="https://rukminim2.flixcart.com/image/312/312/xif0q/mobile/h/d/9/-original-imagtc2qzgnnuhxh.jpeg?q=70">
+  <h4 onclick="window.open('https://www.apple.com/iphone-15/', '_blank')">iPhone 15</h4>
+  <p>₹99,999</p>
+  <button onclick="addToCart('iPhone 15',99999)">Add to Cart</button>
+</div>
+
+<div class="product mobiles">
+  <img onclick="window.open('https://www.mi.com/global/redmi-note-12/', '_blank')" src="https://rukminim2.flixcart.com/image/312/312/xif0q/mobile/t/9/8/-original-imagpgsg2hvvtcef.jpeg?q=70">
+  <h4 onclick="window.open('https://www.mi.com/global/redmi-note-12/', '_blank')">Redmi Note 12</h4>
+  <p>₹14,999</p>
+  <button onclick="addToCart('Redmi Note 12',14999)">Add to Cart</button>
+</div>
+
+<div class="product mobiles">
+  <img onclick="window.open('https://www.oppo.com/in/smartphones/oppo-k13/', '_blank')" src="https://rukminim2.flixcart.com/image/312/312/xif0q/mobile/f/k/e/-original-imahbfd4zqn9zazz.jpeg?q=70">
+  <h4 onclick="window.open('https://www.oppo.com/in/smartphones/oppo-k13/', '_blank')">Oppo K13</h4>
+  <p>₹35,000</p>
+  <button onclick="addToCart('Oppo K13',35000)">Add to Cart</button>
+</div>
+
+<div class="product mobiles">
+  <img onclick="window.open('https://www.lavamobiles.com/yuvaplus5g/', '_blank')" src="https://rukminim2.flixcart.com/image/312/312/xif0q/mobile/b/i/i/yuva-5g-lxx510-lava-original-imaheszfntdzhk3b.jpeg?q=70">
+  <h4 onclick="window.open('https://www.lavamobiles.com/yuvaplus5g/', '_blank')">LAVA YUVA</h4>
+  <p>₹27,999</p>
+  <button onclick="addToCart('LAVA YUVA',27999)">Add to Cart</button>
+</div>
+
+<div class="product mobiles">
+  <img onclick="window.open('https://www.vivo.com/en/products/vivo-t3-pro', '_blank')" src="https://rukminim2.flixcart.com/image/312/312/xif0q/mobile/w/w/v/-original-imah924swck3m4tw.jpeg?q=70">
+  <h4 onclick="window.open('https://www.vivo.com/en/products/vivo-t3-pro', '_blank')">Vivo T3 Pro</h4>
+  <p>₹21,299</p>
+  <button onclick="addToCart('Vivo T3 Pro',21299)">Add to Cart</button>
+</div>
+
+<div class="product mobiles">
+  <img onclick="window.open('https://www.realme.com/in/realme-11', '_blank')" src="https://rukminim2.flixcart.com/image/312/312/xif0q/mobile/g/j/d/-original-imagtqqddnkayg4x.jpeg?q=70">
+  <h4 onclick="window.open('https://www.realme.com/in/realme-11', '_blank')">Realme 11</h4>
+  <p>₹19,499</p>
+  <button onclick="addToCart('Realme 11',19499)">Add to Cart</button>
+</div>
+
+
+
+<!-- FASHION -->
+<div class="product fashion">
+  <img src="https://rukminim2.flixcart.com/image/612/612/xif0q/t-shirt/o/h/a/m-1169-black-kaspy-original-imah29vff5p5hxhk.jpeg?q=70">
+  <h4>Men Black T-Shirt</h4>
+  <p>₹599</p>
+  <button onclick="addToCart('Men Black T-Shirt',599)">Add to Cart</button>
+</div>
+
+<div class="product fashion">
+  <img src="https://rukminim2.flixcart.com/image/612/612/xif0q/shoe/p/8/z/10-white01-lucky-10-urbanbox-white-black-original-imahdfsgrqjfhkbg.jpeg?q=70">
+  <h4>White Sneakers</h4>
+  <p>₹1,999</p>
+  <button onclick="addToCart('White Sneakers',1999)">Add to Cart</button>
+</div>
+
+<div class="product fashion">
+  <img src="https://rukminim2.flixcart.com/image/612/612/xif0q/jean/y/k/t/30-men-cargo235-denimlook-original-imaheh7rt8zgruyg.jpeg?q=70">
+  <h4>Blue Denim Jeans</h4>
+  <p>₹1,499</p>
+  <button onclick="addToCart('Blue Denim Jeans',1499)">Add to Cart</button>
+</div>
+
+<div class="product fashion">
+  <img src="https://rukminim2.flixcart.com/image/612/612/xif0q/jacket/i/7/3/xl-1-no-12bq-blaq-ash-original-imagu4jfzrhrxumg.jpeg?q=70">
+  <h4>Leather Jacket</h4>
+  <p>₹2,499</p>
+  <button onclick="addToCart('Leather Jacket',2499)">Add to Cart</button>
+</div>
+
+<!-- GAMES -->
+<div class="product games">
+  <img src="https://rukminim2.flixcart.com/image/612/612/xif0q/gamingconsole/y/o/7/-original-imah247tcecptgth.jpeg?q=70">
+  <h4>Gaming Console</h4>
+  <p>₹29,999</p>
+  <button onclick="addToCart('Gaming Console',29999)">Add to Cart</button>
+</div>
+
+<div class="product games">
+  <img src="https://rukminim2.flixcart.com/image/612/612/xif0q/gamepad/wireless-wired-bluetooth/s/a/d/one-s-universal-3-mode-wireless-wired-evofox-original-imahb97ndnnaq4mx.jpeg?q=70">
+  <h4>Wireless Game Controller</h4>
+  <p>₹2,499</p>
+  <button onclick="addToCart('Wireless Game Controller',2499)">Add to Cart</button>
+</div>
+
+<div class="product games">
+  <img src="https://rukminim2.flixcart.com/image/612/612/xif0q/code-in-the-box-game/d/p/1/pc-black-myth-wukong-steam-pc-digital-download-offline-no-cd-dvd-original-imah4ybjza9m9ygn.jpeg?q=70">
+  <h4>Action Game CD</h4>
+  <p>₹3,999</p>
+  <button onclick="addToCart('Action Game CD',3999)">Add to Cart</button>
+</div>
+
+<div class="product games">
+  <img src="https://rukminim2.flixcart.com/image/612/612/xif0q/keyboard/gaming-keyboard/n/h/b/zeb-max-chroma-zebronics-original-imahcbyxsukwzwz5.jpeg?q=70">
+  <h4>Gaming Keyboard</h4>
+  <p>₹1,799</p>
+  <button onclick="addToCart('Gaming Keyboard',1799)">Add to Cart</button>
+</div>
+
+</div>
+
+<!-- CART MODAL -->
+<div id="cartModal">
+  <h3>My Cart</h3>
+  <div id="cartItems"></div>
+  <hr>
+  <strong>Total: ₹<span id="cartTotal">0</span></strong>
+  <hr>
+  
+
+  <!-- PAYMENT OPTIONS -->
+  <h4>Payment Method</h4>
+  <label><input type="radio" name="payment" value="UPI" checked> UPI</label><br>
+  <label><input type="radio" name="payment" value="Card"> Debit / Credit Card</label><br>
+  <label><input type="radio" name="payment" value="COD"> Cash on Delivery</label>
+  <br><br>
+
+  <button onclick="placeOrder()" style="
+    width:100%;
+    padding:10px;
+    background:#00ffea;
+    color:rgb(0, 0, 0);
+    border:none;
+    font-weight:bold;
+    cursor:pointer;">Place Order</button>
+</div>
+
+<!-- ORDERS MODAL -->
+<div id="ordersModal">
+  <h3>My Orders</h3>
+  <div id="ordersContainer"></div>
+  <button onclick="toggleOrders()" style="
+    width:100%;
+    padding:10px;
+    background:#dc3545;
+    color:white;
+    border:none;
+    font-weight:bold;
+    cursor:pointer;">Close</button>
+</div>
+
+<!-- Footer -->
+<footer>
+  © 2026 RK-Mart | All Rights Reserved 
+  <a href="https://www.instagram.com/rk_om_sevekar" target="_blank" style="margin-left:10px;">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" 
+         alt="Instagram" 
+         style="width:20px; height:20px; vertical-align:middle;">
+  </a>
+ <a href="https://www.youtube.com/@RKEmpirez" target="_blank" style="margin-left:10px;">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/4/42/YouTube_icon_%282013-2017%29.png" 
+         alt="YouTube" 
+         style="width:20px; height:20px; vertical-align:middle;">
+  </a>
+</footer>
+<script>
+let cart = [];
+let orders = [];
+
+function addToCart(name, price){
+  cart.push({name, price});
+  updateCart();
+}
+
+function updateCart(){
+  document.getElementById("cartCount").innerText = cart.length;
+  let items = document.getElementById("cartItems");
+  let total = document.getElementById("cartTotal");
+  items.innerHTML = "";
+  let sum = 0;
+
+  cart.forEach((item,i) => {
+    sum += item.price;
+    items.innerHTML += `<div class="cart-item">${item.name}<button onclick="removeFromCart(${i})">X</button></div>`;
+  });
+
+  total.innerText = sum;
+}
+
+function removeFromCart(i){
+  cart.splice(i,1);
+  updateCart();
+}
+
+function toggleCart(){
+  let modal = document.getElementById("cartModal");
+  modal.style.display = modal.style.display === "block" ? "none" : "block";
+}
+
+function toggleOrders(){
+  let modal = document.getElementById("ordersModal");
+  modal.style.display = modal.style.display === "block" ? "none" : "block";
+}
+
+function filterCategory(cat){
+  document.querySelectorAll(".product").forEach(p=>{
+    p.style.display = (cat==="all" || p.classList.contains(cat)) ? "block" : "none";
+  });
+}
+
+document.getElementById("searchInput").addEventListener("input", function(){
+  let val = this.value.toLowerCase();
+  document.querySelectorAll(".product").forEach(p=>{
+    let name = p.querySelector("h4").innerText.toLowerCase();
+    p.style.display = name.includes(val) ? "block" : "none";
+  });
+});
+
+function placeOrder(){
+  if(cart.length === 0){
+    alert("Cart is empty!");
+    return;
+  }
+  let payment = document.querySelector('input[name="payment"]:checked').value;
+
+  orders.push({items:[...cart], paymentMethod: payment});
+  displayOrders();
+
+  alert(`Order placed! Payment Method: ${payment}`);
+
+  cart = [];
+  updateCart();
+  toggleCart();
+}
+
+function displayOrders(){
+  let container = document.getElementById("ordersContainer");
+  container.innerHTML = "";
+  if(orders.length === 0){
+    container.innerHTML = "<p>No orders yet.</p>";
+    return;
+  }
+  orders.forEach((order,index)=>{
+    container.innerHTML += `
+      <div style="border:1px solid #ccc; padding:10px; margin-bottom:10px;">
+        <strong>Order #${index+1}</strong><br>
+        Items:<ul>
+          ${order.items.map(item=>`<li>${item.name} - ₹${item.price}</li>`).join("")}
+        </ul>
+        Payment Method: <strong>${order.paymentMethod}</strong>
+      </div>
+    `;
+  });
+}
+</script>
+
+</body>
+</html>

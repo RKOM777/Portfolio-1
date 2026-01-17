@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RK Om Sevekar | Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  background:#020617;
+  color:#e5e7eb;
+  scroll-behavior:smooth;
+}
+
+/* HERO */
+.hero{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  background:linear-gradient(135deg,#06b6d4,#2563eb);
+  padding:40px;
+}
+
+.hero h1{ font-size:48px; }
+.hero span{ color:#020617; }
+
+.hero p{
+  margin-top:15px;
+  font-size:18px;
+  max-width:750px;
+}
+
+.hero button{
+  margin-top:30px;
+  padding:12px 32px;
+  border:none;
+  border-radius:30px;
+  background:#020617;
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+}
+
+/* SECTIONS */
+section{
+  max-width:1100px;
+  margin:auto;
+  padding:80px 20px;
+}
+
+h2{
+  text-align:center;
+  font-size:34px;
+  margin-bottom:50px;
+  color:#38bdf8;
+}
+
+/* SKILLS */
+.skills{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:15px;
+}
+
+.skill{
+  padding:12px 25px;
+  border-radius:30px;
+  border:1px solid #38bdf8;
+}
+
+/* ABOUT ME SECTION */
+.about-me .project {
+  background: #020617;
+  border: 1px solid rgba(7, 255, 222, 0.3);
+  padding: 20px;
+  border-radius: 15px;
+  color: #e0f7fa;
+  text-align: left;
+  max-width: 800px;
+  margin: 20px auto;
+  box-shadow: 0 0 15px #00fff0;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+
+.about-me h3 {
+  margin-bottom: 10px;
+  font-size: 1.8em;
+  color: #00fff0;
+}
+
+.about-me p {
+  line-height: 1.6;
+  font-size: 1em;
+  color: #ccf5f5;
+}
+
+
+/* PROJECTS */
+.projects{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+  gap:30px;
+}
+
+.project{
+  padding:25px;
+  border-radius:18px;
+  background:#020617;
+  box-shadow:0 0 30px rgba(56,189,248,0.2);
+}
+
+.project h3{ color:#22d3ee; }
+
+.project ul{
+  margin:10px 0;
+  padding-left:20px;
+}
+
+.project a{
+  display:inline-block;
+  margin-top:15px;
+  padding:10px 22px;
+  background:#38bdf8;
+  color:#020617;
+  text-decoration:none;
+  border-radius:25px;
+  font-weight:600;
+}
+
+.project:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 30px #00fff0;
+}
+
+/* CONTACT */
+.contact{
+  text-align:center;
+}
+
+.contact a{
+  color:#38bdf8;
+  text-decoration:none;
+}
+
+/* FOOTER */
+footer{
+  text-align:center;
+  padding:25px;
+  background:#020617;
+  opacity:0.7;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <h1>Hi, I'm <span>Omkar Sevekar</span></h1>
+  <p>
+    Frontend Web Developer building responsive,
+    interactive, and real-world web projects.
+  </p>
+  <button onclick="document.getElementById('projects').scrollIntoView()">View Projects</button>
+</div>
+
+<!-- SKILLS -->
+<section>
+  <h2>Skills</h2>
+  <div class="skills">
+    <div class="skill">HTML5</div>
+    <div class="skill">CSS3</div>
+    <div class="skill">JavaScript</div>
+    <div class="skill">Responsive Design</div>
+    <div class="skill">UI / UX</div>
+    <div class="skill">Git & GitHub</div>
+  </div>
+</section>
+
+<!-- ABOUT ME -->
+<section>
+  <h2>About Me</h2>
+
+  <div class="projects about-me">
+    <div class="project">
+      <h3>Hi, I'm [Omkar Sevekar]</h3>
+      <p>
+        I'm a passionate web developer and programmer with a keen interest in creating interactive and user-friendly applications. I enjoy learning new technologies and implementing them into real-world projects. My goal is to build innovative solutions that make a positive impact.
+      </p>
+      <p>
+        Currently pursuing my Bachelor of Engineering at School of Engineering and Technology, University of Kolhapur, with a CGPA of 7.5.
+      </p>
+      <p>
+        In my free time, I like exploring new projects, improving my coding skills, and contributing to open-source communities.
+      </p>
+    </div>
+  </div>
+</section>
+
+
+<!-- PROJECTS -->
+<section id="projects">
+  <h2>Projects</h2>
+
+  <div class="projects">
+
+    <!-- RK MART -->
+    <div class="project">
+      <h3>RK Mart 🛒</h3>
+      <ul>
+        <li>E-commerce website</li>
+        <li>Cart & order system</li>
+        <li>Product search & filters</li>
+      </ul>
+      <p><strong>Tech:</strong> HTML, CSS, JavaScript</p>
+      <a href="Rk.index.html" target="_blank">Live Demo</a>
+    </div>
+
+    <!-- AMAZON CLONE -->
+    <div class="project">
+      <h3>Amazon Clone 🛍️</h3>
+      <ul>
+        <li>Amazon-style UI</li>
+        <li>Navbar, hero & footer</li>
+        <li>Responsive layout</li>
+      </ul>
+      <p><strong>Tech:</strong> HTML, CSS</p>
+      <a href="amazon/amazon.html" target="_blank">Live Demo</a>
+    </div>
+
+    <!-- ROCK PAPER SCISSORS -->
+    <div class="project">
+      <h3>Rock Paper Scissors 🎮</h3>
+      <ul>
+        <li>Interactive game logic</li>
+        <li>User vs Computer</li>
+        <li>Score tracking</li>
+      </ul>
+      <p><strong>Tech:</strong> HTML, CSS, JavaScript</p>
+      <a href="XO/XO.index.html" target="_blank">Live Demo</a>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- EDUCATION -->
+<section>
+  <h2>Education</h2>
+
+  <div class="projects">
+
+    <div class="project">
+      <h3>School of Engineering & Technology, Kolhapur</h3>
+      <p><strong>University:</strong> Shivaji University, Kolhapur</p>
+      <p><strong>CGPA:</strong> 7.5</p>
+      <p><strong>Degree:</strong> Btech Engineering</p>
+      <p><strong>Branch:</strong> Computer Science</p>
+    </div>
+
+    <div class="project">
+      <h3>Oasis English School</h3>
+      <p><strong>12th Board:</strong> 75%</p>
+      <p><strong>10th Board:</strong> 80%</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section>
+  <h2>Contact</h2>
+  <div class="contact">
+    <p>Email: yourname@email.com</p>
+    <p>Instagram: <a href="https://instagram.com/rk_om_sevekar" target="_blank">@rk_om_sevekar</a></p>
+    <p>Contact no: 8446038922</p>
+  </div>
+</section>
+
+<footer>
+  © 2026 RK Om Sevekar | Portfolio
+</footer>
+
+</body>
+</html>
